@@ -1,0 +1,21 @@
+name: Env Secret Workflow
+
+on:
+  push:
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "Using staging secret"
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+
+  production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Using production secret"
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
